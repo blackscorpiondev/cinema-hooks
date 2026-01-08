@@ -1,70 +1,83 @@
-# Getting Started with Create React App
+# Application de Gestion de Films avec React Hooks
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Cette application permet de gérer une collection personnelle de films en utilisant les React Hooks. Elle permet d'ajouter, d'afficher et de filtrer des films.
 
-## Available Scripts
+## Fonctionnalités
 
-In the project directory, you can run:
+- **Ajout de films** : Permet d'ajouter de nouveaux films avec titre, réalisateur, année, note et affiche
+- **Affichage des films** : Affiche les films sous forme de cartes avec leurs informations
+- **Filtrage** : Permet de filtrer les films par titre et par note minimale
 
-### `npm start`
+## Structure du Projet
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+cinema-hooks/
+├── public/
+│   ├── index.html
+│   └── ...
+├── src/
+│   ├── components/
+│   │   ├── movie.js        # Composant principal de l'application
+│   │   ├── CardMovie.js    # Composant pour l'affichage d'une carte de film
+│   │   ├── Filter.js       # Composant pour le filtrage des films
+│   │   └── movie.css       # Styles pour l'application
+│   ├── data.js             # Données initiales des films
+│   ├── App.js              # Composant racine
+│   └── index.js           # Point d'entrée de l'application
+└── package.json
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Composants Principaux
 
-### `npm test`
+### Movies (movie.js)
+Composant principal qui gère l'état de l'application, l'ajout de films et le filtrage.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **États gérés** : 
+  - `movieList` : Liste complète des films
+  - `filterTitle` : Texte pour filtrer par titre
+  - `filterRating` : Note minimale pour filtrer
+  - `movieData` : Données du formulaire d'ajout
 
-### `npm run build`
+- **Fonctions principales** :
+  - `handleChange` : Gère les changements dans le formulaire
+  - `handleSubmit` : Ajoute un nouveau film à la liste
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### CardMovie (CardMovie.js)
+Composant qui affiche une carte de film avec son affiche, ses informations et sa note.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Filter (Filter.js)
+Composant qui fournit des champs pour filtrer les films par titre et par note.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Installation et Démarrage
 
-### `npm run eject`
+1. Clonez ce dépôt :
+```bash
+git clone https://github.com/votre-utilisateur/cinema-hooks.git
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+2. Accédez au répertoire du projet :
+```bash
+cd cinema-hooks
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+3. Installez les dépendances :
+```bash
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+4. Démarrez l'application :
+```bash
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+L'application sera accessible à l'adresse `http://localhost:3000`.
 
-## Learn More
+## Technologies Utilisées
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **React** : Bibliothèque JavaScript pour la création d'interfaces utilisateur
+- **React Hooks** : Fonctionnalités de React pour gérer l'état et les effets de bord
+- **CSS** : Pour le style de l'application
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Auteur
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Développé avec React Hooks pour démontrer l'utilisation des états et des effets dans une application React.
